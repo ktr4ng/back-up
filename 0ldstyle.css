@@ -1,0 +1,194 @@
+body {
+  margin: 0;
+  font-family: "JetBrains Mono", monospace;
+  width: 100vw;
+  height: 420vh;
+  background-image: url("img/Home_page/background.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   TRANG TRÍ SHAPES ĐA SẮC MÀU (CỰC NHIỀU)
+   ============================== */
+.shape-deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  animation: playful-float 8s ease-in-out infinite, blink 4s infinite;
+}
+
+/* Bảng màu rực rỡ theo Moodboard */
+.c-pink { color: #FF66CC; filter: drop-shadow(0 0 12px #FF66CC); }
+.c-blue { color: #66CCFF; filter: drop-shadow(0 0 12px #66CCFF); }
+.c-green { color: #CCFF66; filter: drop-shadow(0 0 12px #CCFF66); }
+.c-yellow { color: #FFD700; filter: drop-shadow(0 0 12px #FFD700); }
+.c-purple { color: #CC99FF; filter: drop-shadow(0 0 12px #CC99FF); }
+
+/* VỊ TRÍ DÀY ĐẶC QUANH GET TO KNOW ME */
+.s1 { top: 5%; left: 3%; font-size: 5vw; animation-delay: 0s; }
+.s2 { top: 12%; right: 4%; font-size: 3vw; animation-delay: 1s; }
+.s3 { top: 35%; left: 1%; font-size: 2.5vw; animation-delay: 2s; }
+.s4 { top: 48%; right: 2%; font-size: 4vw; animation-delay: 3s; }
+.s5 { bottom: 8%; left: 5%; font-size: 3.5vw; animation-delay: 1.5s; }
+.s6 { bottom: 4%; right: 6%; font-size: 3vw; animation-delay: 0.5s; }
+.s7 { top: 62%; right: 12%; font-size: 2.2vw; animation-delay: 4s; }
+.s8 { top: 78%; left: 10%; font-size: 4.8vw; animation-delay: 2.5s; }
+.s15 { top: 25%; left: 18%; font-size: 2vw; animation-delay: 1.2s;}
+.s16 { bottom: 20%; right: 20%; font-size: 3.2vw; animation-delay: 0.8s;}
+.s21 { top: 40%; left: 30%; font-size: 1.5vw; }
+.s22 { top: 55%; right: 35%; font-size: 1.8vw; }
+.s23 { bottom: 35%; left: 40%; font-size: 1.2vw; }
+.s24 { top: 15%; left: 45%; font-size: 2.2vw; }
+.s25 { bottom: 15%; right: 45%; font-size: 1.8vw; }
+
+/* VỊ TRÍ DÀY ĐẶC QUANH LET'S EXPLORE MORE */
+.s9 { top: 8%; left: 12%; font-size: 3.5vw; animation-delay: 0.2s; }
+.s10 { top: 28%; right: 15%; font-size: 5.5vw; animation-delay: 2.2s; }
+.s11 { bottom: 25%; left: 7%; font-size: 4vw; animation-delay: 1.2s; }
+.s12 { bottom: 12%; right: 10%; font-size: 3.8vw; animation-delay: 3.2s; }
+.s13 { top: 55%; left: 22%; font-size: 2.8vw; animation-delay: 4.2s; }
+.s14 { bottom: 5%; right: 18%; font-size: 4.2vw; animation-delay: 0.8s; }
+.s17 { top: 45%; left: 5%; font-size: 2vw; }
+.s18 { top: 15%; right: 30%; font-size: 3vw; }
+.s19 { bottom: 40%; right: 5%; font-size: 4.5vw; }
+.s20 { bottom: 15%; left: 35%; font-size: 2.5vw; }
+.s26 { top: 70%; left: 50%; font-size: 1.5vw; }
+.s27 { bottom: 60%; right: 50%; font-size: 2vw; }
+
+@keyframes playful-float {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-35px) rotate(15deg) scale(1.1); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* ==============================
+   LAYOUT COMPONENTS (GIỮ NGUYÊN)
+   ============================== */
+#navbar {
+  position: absolute;
+  height: 8vh;
+  top: -1vh;
+  right: 3vw;
+  z-index: 1000;
+  gap: 3vw;
+  display: flex;
+  align-items: center;
+}
+#navbar a { text-decoration: none; color: #000; }
+#navbar a:hover { text-shadow: 0 0 5px #ff00cc, 0 0 15px #ff00cc; transition: 0.3s ease; }
+
+.logo {
+  font-size: 1.5vw;
+  font-weight: 400;
+  color: #ff00bb;
+  z-index: 2000;
+  position: absolute;
+  left: 2vw;
+  top: 2.5vh;
+  text-shadow: 0 0 5px #ffffff, 0 0 15px #00ffff;
+}
+
+.landing_page {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.pic_of_me img { position: relative; top: 8.75rem; left: 22rem; }
+
+.title { position: relative; font-size: 4.75vw; }
+#title_1 { top: 9vh; position: relative; }
+#title_2 { top: -7vh; position: relative; }
+
+.get_to_know_me {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vh;
+  padding: 25vh 0 10vh 0;
+  text-align: center;
+  z-index: 2;
+}
+.get_to_know_me h2 { font-size: 3vw; color: white; }
+.get_to_know_me p { margin: -3vh 0 0 0; color: white; font-size: 2vw; }
+
+.board-wrap {
+  position: relative;
+  z-index: 10;
+  background: white;
+  padding: 2vh 3vw;
+  border-radius: 2vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.8vw;
+  padding: 1.5vh 1vw;
+  width: 100%;
+  justify-items: center;
+}
+
+.cell {
+  width: 2.5vw;
+  height: 2.5vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.6vw;
+  color: #00aaff;
+  opacity: 0.25;
+}
+
+.cell.revealed { opacity: 1; border-radius: 0.6vw; transform: scale(1.07); }
+.cell.word-talkative.revealed { background: rgba(255, 182, 193, 0.6); }
+.cell.word-curious.revealed { background: rgba(255, 244, 168, 0.6); }
+.cell.word-supportive.revealed { background: rgba(191, 231, 255, 0.6); }
+
+.word-list { display: flex; gap: 4vw; justify-content: center; }
+.word-item {
+  padding: 1.2vh 2vw;
+  background: #acf77b;
+  border-radius: 1.2vw;
+  cursor: pointer;
+  font-size: 1.8vw;
+  font-weight: 700;
+  color: white;
+}
+.word-item:hover { background: white; color: #ff21b5; }
+
+.empty_section {
+  position: relative;
+  padding: 10vh;
+  text-align: center;
+  z-index: 2;
+}
+
+.scroll-text {
+  padding-top: 28vh;
+  font-size: 1.5vw;
+  color: #FF21B5;
+  display: block;
+}
+
+.signs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.about_me, .art_work, .contact {
+  position: absolute;
+  bottom: -320.6vh;
+  z-index: 1000;
+}
+.about_me { left: 1vw; width: 28vw; }
+.art_work { left: 36vw; width: 25.5vw; }
+.contact  { right: 2.6vw; width: 30vw; }

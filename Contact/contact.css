@@ -1,0 +1,315 @@
+/* ==============================
+   RESET & CƠ BẢN
+   ============================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+/* ==============================
+   NAVBAR & LOGO
+   ============================== */
+#navbar {
+    position: absolute; 
+    height: 8vh;
+    top: 1vh;
+    right: 3vw;
+    z-index: 2000;
+    gap: 3vw;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#navbar a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.2vw;
+}
+
+#navbar a:hover {
+    text-shadow: 0 0 5px #00ffbf, 0 0 15px #00f2ff;
+    transition: 0.3s ease;
+}
+
+.logo {
+    font-size: 1.5vw;
+    font-weight: 400;
+    color: #FFEB00;
+    z-index: 2000;
+    position: absolute;
+    left: 2vw;
+    top: 2.5vh;
+    text-decoration: none;
+    text-shadow: 0 0 5px #ffffff, 0 0 15px #00ffff;
+}
+
+/* ==============================
+   PAGE BACKGROUND & BUBBLES
+   ============================== */
+.card_visit {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(to bottom, #f03aa9 0%, #f58bcf 45%, #ffffff 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.bubbles {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8vw);
+  z-index: 0;
+  opacity: 0.6;
+  animation: moveAround 6s infinite alternate linear;
+}
+
+.bubble:nth-child(1) { width: 25vw; height: 25vw; background: #4effbb; top: 10vh; left: 5vw; animation-duration: 4s; }
+.bubble:nth-child(2) { width: 30vw; height: 30vw; background: #ffd900; bottom: 10vh; right: 10vw; animation-duration: 5s; }
+.bubble:nth-child(3) { width: 20vw; height: 20vw; background: #ffcaea; top: 40vh; left: 50vw; }
+.bubble:nth-child(4) { width: 22vw; height: 22vw; background: #2aff35; top: 5vh; right: 5vw; }
+
+@keyframes moveAround {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(10vw, -10vh) scale(1.1); }
+}
+
+/* ==============================
+   VISIT CARD - CHUẨN LAYOUT
+   ============================== */
+.visit_card_white_box {
+  background-color: white;
+  /* Kích thước theo tỷ lệ 968.09 x 571.04 */
+  width: 55vw;           
+  height: 27vw;          
+  max-width: 968px;
+  max-height: 571px;
+
+  border-radius: 40px; 
+  display: flex;         /* Sử dụng Flexbox để chia cột */
+  align-items: stretch;  /* Ép cột trái và phải cao bằng khung trắng */
+  padding: 30px;         /* Tạo khoảng cách lề trắng bao quanh nội dung */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); 
+  z-index: 10;
+  gap: 5%;               /* Khoảng cách giữa phần ảnh và phần chữ */
+  margin: auto;
+  overflow: hidden;      /* Đảm bảo không có gì tràn ra ngoài bo góc */
+}
+
+/* KHỐI TRÁI: ẢNH FULL GRID */
+.card_left {
+  flex: 1;               /* Tỷ lệ độ rộng cột trái */
+  display: flex;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;          /* Lấp đầy toàn bộ chiều cao khung grid */
+  object-fit: cover;     /* Giúp ảnh phủ kín mà không bị móp méo */
+  border-radius: 10%;   /* Bo góc nhẹ cho ảnh bên trong */
+  display: block;
+}
+
+/* KHỐI PHẢI: THÔNG TIN (VÀO KHUNG) */
+.card_right {
+  flex: 1.3;             /* Tỷ lệ độ rộng cột phải lớn hơn một chút */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Căn giữa tên và icon theo chiều dọc cực chuẩn */
+  text-align: left;
+}
+
+.user_name {
+  color: #00AAFF; 
+  font-size: 3vw;        /* Cỡ chữ co dãn theo màn hình */
+  margin: 0 0 1.5vw 0;   /* Khoảng cách dưới tên */
+  font-weight: bold;
+  white-space: nowrap;   /* Giữ tên trên một dòng */
+}
+
+.apps {
+  display: flex; 
+  flex-direction: column; 
+  gap: 2.4vw;  
+          /* Khoảng cách giữa các dòng liên hệ */
+}
+
+.app-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 1vw; 
+
+}
+
+.app-item img { 
+  width: 3.5vw;          /* Kích thước icon chuẩn */
+  height: auto; 
+  transition: transform 0.25s; 
+}
+
+.app-item span { 
+  color: #f03aa9; 
+  font-size: 1.8vw; 
+ 
+}
+
+/* Hiệu ứng khi di chuột vào icon */
+.app-item img:hover {
+  transform: scale(1.15);
+}
+.apps img:hover { transform: scale(1.2); }
+
+
+
+/* ==============================
+   HIRE ME MARQUEE FOOTER (UPDATED)
+   ============================== */
+.hire-me-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #f03aa9; /* Đổi sang màu hồng */
+    padding: 1vw 0;
+    overflow: hidden;
+    z-index: 3000;
+    border-top: 2px solid #000;
+}
+
+.marquee {
+    display: flex;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    display: flex;
+    font-size: 1.5vw;
+    font-weight: 600;
+    color: #ffffff; /* Chữ màu trắng trên nền hồng */
+    animation: marquee-scroll 30s linear infinite; /* Chậm lại một chút để dễ đọc */
+}
+
+@keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+/* Khi hover thì dải footer nổi bật hơn */
+.hire-me-footer:hover {
+    background: #ffffff; /* Đổi sang màu đen khi hover */
+    cursor: pointer;
+}
+
+.hire-me-footer:hover .marquee-content {
+    color: #f03aa9; /* Chữ đổi lại màu hồng khi hover */
+}
+/* ==============================
+   RESPONSIVE SMART DESIGN
+   ============================== */
+
+/* --- TABLET (Màn hình dưới 1024px) --- */
+@media (max-width: 1024px) {
+  .visit_card_white_box {
+    width: 85vw; /* Tăng độ rộng khung trên tablet */
+    height: auto; /* Cho phép cao tự do theo nội dung */
+    min-height: 40vh;
+    padding: 25px;
+  }
+  
+  .user_name {
+    font-size: 4vw; /* Chữ to hơn một chút để dễ đọc */
+  }
+
+  .app-item span {
+    font-size: 1.8vw;
+  }
+}
+/* --- IPHONE & MOBILE (Dưới 768px) --- */
+@media (max-width: 767px) {
+  
+  /* 1. Xoay card thành dọc để vừa màn hình điện thoại */
+  .visit_card_white_box {
+    flex-direction: column;
+    width: 90vw;
+    height: auto; /* Cho phép cao tự nhiên theo nội dung */
+    padding: 25px 15px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  /* 2. Ảnh chân dung thu nhỏ lại để nhường chỗ cho nội dung khác */
+  .card_left {
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .avatar {
+    width: 65vw; /* Ảnh to vừa phải trên màn hình dọc */
+    height: auto;
+    border-radius: 20px;
+  }
+
+  /* 3. Căn giữa phần thông tin */
+  .card_right {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .user_name {
+    font-size: 8vw;
+    margin-bottom: 20px;
+    white-space: normal; /* Cho phép xuống dòng nếu tên quá dài trên mobile */
+  }
+
+  /* 4. XẾP LOGO HÀNG NGANG & BỎ CHỮ */
+  .apps {
+    flex-direction: row;    /* Ép các icon xếp hàng ngang */
+    justify-content: center; /* Căn giữa dãy icon */
+    flex-wrap: wrap;        /* Tự động xuống dòng nếu quá chật */
+    gap: 25px;              /* Khoảng cách giữa các logo */
+    width: 100%;
+    padding: 0;
+    position: static;       /* Bỏ position absolute nếu có */
+    transform: none;
+  }
+
+  .app-item {
+    gap: 0; /* Không cần khoảng cách vì không còn chữ */
+  }
+
+  .app-item span {
+    display: none; /* ẨN HẾT CHỮ LIÊN LẠC */
+  }
+
+  .app-item img {
+    width: 12vw;  /* Phóng to icon một chút để dễ chạm */
+    max-width: 50px;
+    min-width: 40px;
+  }
+  /* CHỈNH HIRE ME TO ĐÙNG TRÊN PHONE */
+    .hire-me-footer {
+        padding: 3vw 0; /* Dải footer cực to trên điện thoại */
+    }
+
+    .marquee-content {
+        font-size: 4vw; /* Chữ to rõ, dễ đọc khi cầm đt từ xa */
+        font-weight: 900;
+    }
+}

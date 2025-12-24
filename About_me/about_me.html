@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Kieu Trang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="about_me.css">
+</head>
+<body>
+
+    <div id="navbar">
+      <a href="../About_me/about_me.html">About me</a>
+      <a href="../Art_work/art_work.html">Art work</a>
+      <a href="../Contact/contact.html">Contact</a>
+    </div>
+
+    <a href="../index.html" class="logo">Kieu Trang</a>
+
+    <section class="about_page">
+        <div class="profile_picture">
+            <div class="image_wrapper">
+                <img src="kieu trang 1.png" alt="Profile Picture">
+                <canvas id="drawCanvas"></canvas>
+            </div>
+            <span class="add_more_color">You can add more colors for my picture </span>
+        </div>
+
+        <div class="draw_area">
+            <div class="draw_card">
+                <h3>Colors</h3>
+                <div class="tools">
+                    <div class="clr" data-color="#000000"></div>
+                    <div class="clr" data-color="#ff3cac"></div>
+                    <div class="clr" data-color="#00c9ff"></div>
+                    <div class="clr" data-color="#92fe9d"></div>
+                    <div class="clr" data-color="#ffd86f"></div>
+
+                    <label class="label">Custom Color:</label>
+                    <input type="color" id="customColor">
+                    <button id="clearBtn">Clear Drawing</button>
+                </div>
+
+                <div class="sticker_panel">
+                    <div class="sticker_row text_group">
+                        <span class="text_sticker pink">Ktr4ng</span>
+                        <span class="text_sticker orange">#meomeo</span>
+                        <span class="text_sticker yellow">designer</span>
+                    </div>
+
+                    <div class="sticker_row shape_group">
+                        <div class="shape_sticker green">
+                            <svg viewBox="0 0 100 100"><polygon points="50,5 60,40 95,50 60,60 50,95 40,60 5,50 40,40"/></svg>
+                        </div>
+                        <div class="shape_sticker lime">
+                            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/></svg>
+                        </div>
+                        <div class="shape_sticker yellow">
+                            <svg viewBox="0 0 100 100">
+                                <g>
+                                    <rect x="45" y="5" width="10" height="35" rx="5"/><rect x="45" y="60" width="10" height="35" rx="5"/>
+                                    <rect x="5" y="45" width="35" height="10" rx="5"/><rect x="60" y="45" width="35" height="10" rx="5"/>
+                                    <rect x="45" y="5" width="10" height="35" rx="5" transform="rotate(45 50 50)"/>
+                                    <rect x="45" y="60" width="10" height="35" rx="5" transform="rotate(45 50 50)"/>
+                                    <rect x="5" y="45" width="35" height="10" rx="5" transform="rotate(45 50 50)"/>
+                                    <rect x="60" y="45" width="35" height="10" rx="5" transform="rotate(45 50 50)"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="shape_sticker pink">
+                            <svg viewBox="0 0 100 100"><polygon points="50,0 58,25 80,20 70,40 100,50 70,60 80,80 58,75 50,100 42,75 20,80 30,60 0,50 30,40 20,20 42,25"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- INTRODUCTION -->
+<div class="introduce">
+  <div class="intro-content">
+
+    <h1>
+      Bonjour, my name is Kieu Trang but you can also call
+      <span class="me-trigger">
+        ME
+        <div class="sticker-pop-container">
+          <span class="pop-item text-sticker-pop p1">Trixie</span>
+          <span class="pop-item text-sticker-pop p2">Kuku</span>
+          <span class="pop-item text-sticker-pop p3">#bemeomituot</span>
+          <span class="pop-item text-sticker-pop p4">#noletruongR</span>
+
+          <div class="pop-item flower f1">🌸</div>
+          <div class="pop-item flower f2">👀</div>
+          <div class="pop-item flower f3">💖</div>
+          <div class="pop-item flower f4">✨</div>
+        </div>
+      </span>
+    </h1>
+
+    <p class="tagline">
+      I'm a <span class="dreamer-text">dreamer</span> but also a
+      <span class="designer-text">designer</span> 
+    </p>
+
+  </div>
+</div>
+
+
+ <section class="skills-section">
+  <div class="skills-box">
+
+    <h2 class="section-title">Software</h2>
+
+ <div class="software-grid">
+  <div class="soft">
+    <img src="ps.png" alt="Photoshop">
+  </div>
+
+  <div class="soft">
+    <img src="ai.png" alt="Illustrator">
+  </div>
+
+  <div class="soft">
+    <img src="ae.png" alt="After Effects">
+  </div>
+
+  <div class="soft">
+    <img src="id.png" alt="InDesign">
+  </div>
+
+  <div class="soft">
+    <img src="fig.png" alt="Figma">
+  </div>
+
+  <div class="soft">
+    <img src="blender.png" alt="Blender">
+  </div>
+</div>
+
+
+    <div class="education">
+      <h2>Education</h2>
+      <p><strong>RMIT University – Digital Media</strong></p>
+      <span>2025 – on going</span>
+    </div>
+
+  </div>
+</section>
+
+
+    <script src="about_me.js"></script>
+</body>
+</html>
